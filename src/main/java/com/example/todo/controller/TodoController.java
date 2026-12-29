@@ -22,6 +22,7 @@ import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.RequestParam;
 
 
+@SuppressWarnings("unused")
 @RestController
 @RequestMapping({"/api/todos", "/todos"})
 public class TodoController {
