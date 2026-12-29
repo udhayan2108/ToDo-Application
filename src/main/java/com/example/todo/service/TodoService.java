@@ -11,6 +11,8 @@ public interface TodoService {
 
     //read
     List<TodoModel> getAllTodo();
+
+    List<TodoModel> getTodosByCompletion(boolean completed);
     
     TodoModel getTodoById(Long id);
 

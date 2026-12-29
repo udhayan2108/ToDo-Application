@@ -39,8 +39,10 @@ public class TodoController {
     }
 
     @GetMapping
-    public List<TodoModel> getAllTodos() {
-        return todoService.getAllTodo();
+    public List<TodoModel> getAllTodos(@RequestParam(required = false) Boolean completed) {
+        return completed == null
+                ? todoService.getAllTodo()
+                : todoService.getTodosByCompletion(completed);
     }
 
     @GetMapping("/{id}")

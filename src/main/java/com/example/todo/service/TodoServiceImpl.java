@@ -33,6 +33,11 @@ public class TodoServiceImpl implements TodoService {
     }
 
     @Override
+    public List<TodoModel> getTodosByCompletion(boolean completed) {
+        return todoRepository.findByCompletef(completed);
+    }
+
+    @Override
     public TodoModel getTodoById(Long id) {
         return todoRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
